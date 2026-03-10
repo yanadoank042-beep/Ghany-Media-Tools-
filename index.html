@@ -1,0 +1,165 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ghany Media AI Creator Tools</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{
+font-family:'Poppins',sans-serif;
+margin:0;
+background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+color:white;
+}
+header{
+padding:20px;
+text-align:center;
+font-size:28px;
+font-weight:600;
+}
+nav{
+display:flex;
+justify-content:center;
+gap:20px;
+flex-wrap:wrap;
+margin-bottom:20px;
+}
+nav button{
+padding:10px 16px;
+border:none;
+border-radius:8px;
+background:#ffffff22;
+color:white;
+cursor:pointer;
+}
+nav button:hover{
+background:#00e5ff55;
+}
+.container{
+max-width:1100px;
+margin:auto;
+padding:20px;
+}
+.section{
+display:none;
+}
+.active{
+display:block;
+}
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(120px,1fr));
+gap:12px;
+}
+.card{
+background:rgba(255,255,255,0.08);
+padding:10px;
+border-radius:12px;
+text-align:center;
+}
+input,textarea,select{
+width:100%;
+padding:10px;
+margin-top:10px;
+border:none;
+border-radius:8px;
+}
+textarea{
+height:180px;
+}
+button.action{
+margin-top:15px;
+padding:12px 18px;
+border:none;
+border-radius:10px;
+font-weight:600;
+cursor:pointer;
+background:#00e5ff;
+color:black;
+}
+footer{
+text-align:center;
+padding:25px;
+font-size:14px;
+opacity:0.8;
+}
+</style>
+</head>
+<body><header>🚀 Ghany Media AI Creator Tools</header><nav>
+<button onclick="showSection('scene')">Scene Generator</button>
+<button onclick="showSection('affiliate')">Affiliate Script</button>
+<button onclick="showSection('hook')">Hook Generator</button>
+<button onclick="showSection('image')">Image Prompt</button>
+</nav><div class="container"><!-- Scene Generator --><div id="scene" class="section active">
+<h2>🎬 Video Scene Prompt Generator</h2>
+<p>Upload reference images and generate cinematic prompts.</p><div class="grid">
+<input type="file" accept="image/*">
+<input type="file" accept="image/*">
+<input type="file" accept="image/*">
+<input type="file" accept="image/*">
+<input type="file" accept="image/*">
+<input type="file" accept="image/*">
+<input type="file" accept="image/*">
+<input type="file" accept="image/*">
+<input type="file" accept="image/*">
+<input type="file" accept="image/*">
+</div><button class="action" onclick="generateScene()">Generate Scene Prompt</button>
+
+<textarea id="sceneOutput" placeholder="Scene prompts will appear here..."></textarea></div><!-- Affiliate Generator --><div id="affiliate" class="section">
+<h2>💰 Affiliate Video Script Generator</h2><input id="product" placeholder="Product name">
+<input id="benefit" placeholder="Product benefit">
+<input id="market" placeholder="Target market"><button class="action" onclick="generateAffiliate()">Generate Script</button>
+
+<textarea id="affiliateOutput" placeholder="Affiliate script will appear here..."></textarea></div><!-- Hook Generator --><div id="hook" class="section">
+<h2>🔥 Viral Hook Generator</h2><button class="action" onclick="generateHooks()">Generate Hooks</button>
+
+<textarea id="hookOutput" placeholder="Hooks will appear here..."></textarea></div><!-- Image Prompt --><div id="image" class="section">
+<h2>🖼️ Image to Video Prompt</h2>
+<p>Upload reference image then generate AI video prompt.</p><input type="file" accept="image/*"><button class="action" onclick="generateImagePrompt()">Generate Prompt</button>
+
+<textarea id="imageOutput" placeholder="Prompt will appear here..."></textarea></div></div><footer>
+© 2026 Ghany Media Tools — All Rights Reserved
+</footer><script>
+
+function showSection(id){
+document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+}
+
+function generateScene(){
+let text="";
+for(let i=1;i<=10;i++){
+text+=`Scene ${i}: Ultra realistic cinematic video, natural human movement, world lighting, high detail facial expression, dramatic cinematic lighting, vertical 9:16 ratio.\n\n`;
+}
+document.getElementById('sceneOutput').value=text;
+}
+
+function generateAffiliate(){
+let product=document.getElementById('product').value;
+let benefit=document.getElementById('benefit').value;
+let market=document.getElementById('market').value;
+
+let script=`Hook:\n99% orang tidak tahu manfaat ${product}!\n\nProblem:\nBanyak ${market} kesulitan mendapatkan solusi yang praktis.\n\nSolution:\n${product} membantu dengan cara ${benefit}.\n\nCTA:\nKlik keranjang kuning sekarang sebelum kehabisan!`;
+
+document.getElementById('affiliateOutput').value=script;
+}
+
+function generateHooks(){
+let hooks=`1. Aku nyesel baru tahu produk ini sekarang!\n
+2. Barang murah ini ternyata punya fungsi rahasia.\n
+3. Jangan beli produk ini sebelum tahu fakta ini.\n
+4. Produk ini lagi viral di TikTok.\n
+5. Cuma orang pintar yang tahu manfaat ini.`;
+
+document.getElementById('hookOutput').value=hooks;
+}
+
+function generateImagePrompt(){
+let prompt=`Ultra realistic cinematic video, natural human movement, world lighting, high detail facial expression, dramatic atmosphere, professional film lighting, vertical 9:16 ratio.`;
+
+document.getElementById('imageOutput').value=prompt;
+}
+
+</script></body>
+</html>
